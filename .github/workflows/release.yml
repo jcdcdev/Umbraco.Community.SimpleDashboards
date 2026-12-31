@@ -10,6 +10,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      id-token: write
     steps:
       - name: Build
         id: build
@@ -19,10 +20,15 @@ jobs:
           project-path: src/Umbraco.Community.SimpleDashboards/Umbraco.Community.SimpleDashboards.csproj
           npm-working-dir: src/Umbraco.Community.SimpleDashboards.Client
           npm-enabled: true
+      - name: NuGet login (OIDC → temp API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ github.repository_owner }}
       - name: Release
         uses: jcdcdev/jcdcdev.Umbraco.GitHub.Release@v18
         with:
           artifact-name: ${{ steps.build.outputs.artifact-name }}
           version: ${{ steps.build.outputs.version }}
-          nuget-api-key: ${{ secrets.NUGET_API_KEY }}
+          nuget-api-key: ${{steps.login.outputs.NUGET_API_KEY}}
           github-token: ${{ secrets.GITHUB_TOKEN }}
