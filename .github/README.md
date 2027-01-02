@@ -7,12 +7,12 @@
 [![Project Website](https://jcdc.dev/badge/Project%20Website/primary/laptop)](https://jcdc.dev/umbraco-packages/simple-dashboards)
 
 
-This packages aims to help developers quickly put together Umbraco Dashboards using C#.
+This package aims to help developers quickly put together Umbraco Dashboards using C#.
 
 ## Features
 
 - C# dashboard creation
-- No javascript or umbraco-package.json files required
+- No JavaScript or umbraco-package.json files required
 - Supports both Views & View Components
 - Easy to define section permissions
 
@@ -29,8 +29,6 @@ dotnet add package Umbraco.Community.SimpleDashboards
 > [!NOTE]
 > This project takes security and support seriously.
 > Please visit the [Security](https://github.com/jcdcdev/Umbraco.Community.SimpleDashboards?tab=security-ov-file) page for more information.
-
-
 
 ## Contributing
 
